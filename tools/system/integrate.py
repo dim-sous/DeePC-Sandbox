@@ -13,7 +13,7 @@ from scipy.integrate import solve_ivp
 
 __all__ = ["RTOL", "ATOL", "hold"]
 
-#: The default tolerances, the developer's decision 1a (docs/project/design.md, 2026-11-11); the
+#: The default tolerances, the developer's decision 1a (docs/project/decisions.md, 2026-11-11); the
 #: error they give against an exact answer is checked in tests/test_system.py.
 RTOL, ATOL = 1e-9, 1e-12
 

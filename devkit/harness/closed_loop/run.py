@@ -98,7 +98,7 @@ def run(cfg: Config) -> Record:
                             R_diag=R.tolist(), lambda_g=cfg.lambda_g, lambda_y=cfg.lambda_y,
                             reg_norm_g=cfg.reg_norm_g, reg_norm_sigma_y=cfg.reg_norm_sigma_y)
     # the open-loop run holds the actuator bounds only: no rate bound and no output bound reaches
-    # the controller (the developer's 3c, docs/project/design.md)
+    # the controller (the developer's 3c, docs/project/decisions.md)
     controller = DeePCController(deepc_cfg, data.u, data.y, u_min, u_max,
                                  np.full(m, -np.inf), np.full(m, np.inf),
                                  np.full(p, -np.inf), np.full(p, np.inf))

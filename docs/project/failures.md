@@ -9,10 +9,10 @@ Referenced from `CLAUDE.md` as `[D1]`–`[D18]`. The labels are stable: add new 
 renumber. Each entry states what was observed, with the lines; what it means is the rule's job.
 
 D1–D8 were found on 2026-11-10, reading the code at `45dc91b` (untouched since 2026-05-29) and
-running its own functions. D9–D12 were found the same day
-while writing `METHODS.md` from the code at `3067d03` (the same code), D12 by its code review.
-D13–D17 were found on 2026-11-11, reading the papers `METHODS.md` cites (its References, arXiv
-versions; numbers in brackets refer to that list). On 2026-11-11 the layout move put the code
+running its own functions. D9–D12 were found the same day while writing `METHODS.md` (now
+`docs/math.md`) from the code at `3067d03` (the same code), D12 by its code review. D13–D17 were
+found on 2026-11-11, reading the papers `METHODS.md` cites (its References, arXiv versions;
+numbers in brackets refer to that list). On 2026-11-11 the layout move put the code
 under `src/`, `tools/` and `devkit/`: every path and line number here was re-pointed from
 `c257f5f` to the new files by matching each line's text, so each still names the same code. **D1–D3
 are fixed** (PRs #8 and #9, at the end of each entry); until 2026-11-17 none of the others was: the
@@ -80,9 +80,9 @@ look right.
   plant at it; each `c7f4569:tune.py` trial builds its plant at the trial's T_s.
 - Held by the two `[D1]` tests in `c7f4569:tests/test_harness.py`. No frozen number moved: the safety
   net's cases run at the plants' own steps.
-- Open: both plants integrate by forward Euler at T_s itself (`METHODS.md` §1), so a run at
+- Open: both plants integrate by forward Euler at T_s itself (`docs/math.md` §1), so a run at
   another T_s also integrates the plant at another step. **Gone 2026-11-17** with the plant class:
-  the typed system integrates by RK45 with the input held over T_s (`METHODS.md` §10).
+  the typed system integrates by RK45 with the input held over T_s (`docs/math.md` §10).
 
 ## D2 — an inaccurate solve counted as optimal
 
@@ -242,7 +242,7 @@ edit/decisions yet, only framework/structure work").
   columns for the coupled masses, 36 of 36 over 315 for the bicycle.
 
 Rules: literature-grounded — several datasets are combined the way the literature does it
-(`METHODS.md` §3); a data matrix states what each of its columns holds.
+(`docs/math.md` §3); a data matrix states what each of its columns holds.
 
 **Closed 2026-11-17:** the closed loop builds its Hankel matrices from one open-loop run, one
 trajectory from one initial state; the online window is reached by no piece.
@@ -390,5 +390,8 @@ Rules: literature-grounded — a citation names the source of what the code does
   default system and open-loop runs ($T$ = 600, loop seed 1, every other setting at its default).
 - With no solution the closed loop stops (the developer, 2026-11-17), so a `SolverError` from OSQP
   would stop the run where the old plant's loop went on with SCS's answer.
+- Measured 2026-11-17, on a scratch copy of the controller that leaves the infinite rate rows out
+  of the QP: both closed-loop cases of the safety net (`tests/reference/`) matched byte for byte,
+  and SCS answered `optimal` at once on the solve where it had found no solution in 41.2 s.
 
 Rules: fail loud — a fallback is counted where it happens.

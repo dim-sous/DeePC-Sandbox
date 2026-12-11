@@ -3,7 +3,7 @@ the one integrator (``system.integrate.hold``), the plant's sample -- its output
 (``system.step.measure``), then its step with the actuator clip (``system.step.step``) -- and a
 signal typed as rows in t, such as a reference r(t) (``system.parse.parse_signal``). The initial
 state, the input bounds and the sampling time are the open-loop simulation's settings, not the
-system's (docs/project/design.md)."""
+system's (docs/project/decisions.md)."""
 
 from __future__ import annotations
 

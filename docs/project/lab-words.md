@@ -11,8 +11,9 @@ Every word the Lab shows, as it shows it now. They follow your pattern from BESS
 
 **Where a word is written.** The page's own words -- its buttons, headings, counts, notes and
 refusals -- are in `devkit/harness/words.toml`, one slot each that RunLab names (RunLab
-0.4.0, its `docs/design.md` decision 4): to change one, change it there. A piece's words (its
-settings, charts and numbers) are in `devkit/harness/<piece>/`, listed below (§2); the page's
+0.4.0, decision 4 of its `design.md`, now in dim-sous/project-notes' `runlab/`): to change
+one, change it there. A piece's words (its settings, charts and numbers) are in
+`devkit/harness/<piece>/`, listed below (§2); the page's
 title and the command whose line it prints beside each run are `TITLE` and `COMMAND` in
 `devkit/harness/__init__.py`. The words of what refused something -- the figure layer's, a
 record's, param's, the runner's -- are those layers' own, shown as they are (§1). A chart's
@@ -20,9 +21,9 @@ or a number's code name
 (`sigma-y-norm`, `y1_rmse`) is not a word the page shows as a title: it stays the
 file `deepc draw` writes and a link's address key. No word is on a hover but a greyed control's
 reason and a chart's own -- a point's run and value, and the chart toolbar's button names (Zoom,
-Pan, Zoom in, Zoom out, Reset axes), plotly's -- (RunLab's `docs/design.md` decision 5, since
-RunLab 0.3.0); a reason is a sentence: it begins with a capital and keeps its articles where a
-sentence needs them.
+Pan, Zoom in, Zoom out, Reset axes), plotly's -- (decision 5 of RunLab's `design.md`, now in
+dim-sous/project-notes' `runlab/`, since RunLab 0.3.0); a reason is a sentence: it begins with a
+capital and keeps its articles where a sentence needs them.
 
 **Your word, 2026-11-11:** inputs (manipulated variables) are u1…, outputs (measurements) y1…,
 true states x1…, time t — "the names everywhere (axis labels, chart buttons, EVERYWHERE)" — and
