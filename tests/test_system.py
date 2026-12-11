@@ -242,7 +242,7 @@ def test_the_default_run_draws_bode_and_three_responses_with_no_unit() -> None:
 
 
 def test_a_signal_reads_t_and_a_step_and_spreads_a_constant_row() -> None:
-    """A reference row is an expression in t (the developer's 3a, docs/project/design.md); a step
+    """A reference row is an expression in t (the developer's 3a, docs/project/decisions.md); a step
     is SymPy's Heaviside, 1/2 at 0 as NumPy evaluates it after lambdify (SymPy 1.14)."""
     read, signal = parse_signal(["sin(2*pi*0.1*t)", "Heaviside(t - 1)", "0.5"])
     t = np.array([0.0, 1.0, 2.5])

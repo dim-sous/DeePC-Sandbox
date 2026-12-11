@@ -1,6 +1,6 @@
 """``run(config) -> Record``: simulate a saved system run open loop. From x0, at every sample k:
 the output y_k = h(x_k) + n_k is measured, as Coulson et al. [1, eq. (1)] y(t) = Cx(t) + Du(t)
-(METHODS.md §11); an input u_k is drawn i.i.d. uniform on its excitation range, as [1, §VI-B], and
+(docs/math.md §11); an input u_k is drawn i.i.d. uniform on its excitation range, as [1, §VI-B], and
 a disturbance d_k Gaussian; the plant clips u_k to its actuator bounds, holds both over T_s and
 integrates (``system.step``). No baseline controller (the developer, 2026-11-11). No printing, no
 saving, no drawing. And ``open_loop_of(path)``: a saved open-loop run, run again and checked, for

@@ -1,10 +1,43 @@
-# Target design — from the scope, not from today's code
+# Decisions
+
+The developer's decisions, newest first: the date each was taken, the decision, who stated it and
+in what words, the reason where one was given, and where it lives. A measured number stays where
+it was measured (a record, a test, the incident): an entry points to it and does not copy it.
+Changing where a kind of information lives (the table at the top of `CLAUDE.md`) is an entry here.
+
+Below the entries, the rewrite's design of 2026-11-11 to 2026-11-17, kept as it was written:
+each of its decisions is marked **Decided** and dated where it was taken. This file was
+`docs/project/design.md` until 2026-12-11.
+
+## 2026-12-11 — The common format: one home each, the shared skills from the plugin
+
+- **Decision:** `CLAUDE.md` opens with the one-home table of the developer's personal projects
+  (dim-sous/project-notes, `README.md`, "The format"). Where the work stands moves from
+  `.claude/memory/` to project-notes' `deepc/status.md`; events with no pull request go to
+  `deepc/log.md` there; how to talk to the developer is project-notes' `how-we-work.md`.
+  `METHODS.md` becomes `docs/math.md`, and this file `docs/project/decisions.md`. The skills
+  `branch-handoff`, `figure-conventions` and `plain` come from the `notes` plugin; this
+  repository's copies are deleted. `.claude/memory/` keeps facts about the machines only.
+- **Stated by:** the developer, 2026-12-11: the format, in project-notes' `decisions.md`; the two
+  file names, asked on their own ("Rename"); the move, approving "Step 6 plan: DeePC-Sandbox
+  moves to the common format".
+- **Why:** in the developer's words, the format is there "to make minimal but accurate, fast and
+  necessary edits to documents to avoid wasting time and losing focus". The same file names in
+  every repository let the plugin's skills find the maths and the decisions by name.
+- **Consequence:** four rules left `CLAUDE.md` for `how-we-work.md`, which already held them:
+  short supervised stretches, no fan-out unasked, "investigate" as diagnose and report,
+  explanations from what the developer can see. The skills' DeePC facts (no units, the Lab's
+  words, the safety net's two modes, `deepc run`) were in `CLAUDE.md` already.
+
+---
+
+## The rewrite's target design (2026-11-11 to 2026-11-17)
 
 Draft, 2026-11-11, for the developer to edit. Each choice they made is marked **Decided**, with
 the date; none is open. Today's code is not a
 constraint: anything not in the scope may be thrown out or rewritten.
 
-## The scope (the developer, 2026-11-11)
+### The scope (the developer, 2026-11-11)
 
 > define plant → simulate plant with chosen configurations → (attempt to) control the plant with
 > deepc under different configuration. Literally everything else can be thrown out the window.
@@ -19,7 +52,7 @@ system  ──>  open_loop  ──>  closed_loop
 The middle piece is today's `dataset`, renamed **Open loop** when branch 2 rewrites it (the
 developer, 2026-11-11: "dataset sounds weird").
 
-## Fixed directions (the developer's words)
+### Fixed directions (the developer's words)
 
 1. **Typed ODEs in the Lab**: $\dot x = f(x, u, \theta)$, $y = h(x, \theta)$, one row per
    equation, with a parameter vector $\theta$ (2026-11-11, after seeing branch 1: "rows for each
@@ -33,7 +66,7 @@ developer, 2026-11-11: "dataset sounds weird").
 4. Order of work: system generator → state tracking → words (here they fold into one rewrite; see
    the last section).
 
-## 1. `system` — define the plant
+### 1. `system` — define the plant
 
 **The form** (decided 2026-11-11). Labelled rows with + and ✕: one per state equation (`x1' =`,
 …), one per output equation (`y1 =`, …), one per parameter value (`θ1 =`, …). The rows name
@@ -78,7 +111,7 @@ over the run (states range −1.7 … 2.3) and time per step:
 **Decided (1a)**, the developer, 2026-11-11: default tolerances rtol 1e-9, atol 1e-12, both
 settings of the open-loop simulation.
 
-## 2. `open_loop` — simulate the plant (built on branch 2, `open-loop`)
+### 2. `open_loop` — simulate the plant (built on branch 2, `open-loop`)
 
 **The form.** The system run; $x_0$; the input bounds $u_{min}, u_{max}$ (the actuator limits,
 which clip $u$ before it is held); $T_s$; $T$ samples; the excitation; the measurement noise; the
@@ -129,7 +162,7 @@ value"): an open-loop run's numbers are the PE order of $u$ (the largest $L$ at 
 full row rank), the SNR of each output (variance of $h(x)$ over $\sigma^2$), the clipped inputs and
 the step time (mean, standard deviation, maximum).
 
-## 3. `closed_loop` — control it with DeePC
+### 3. `closed_loop` — control it with DeePC
 
 **The form.** The open-loop run; the reference $r(t)$; the duration; $x_0$ of the loop (default:
 the open-loop run's); DeePC's settings: $T_{ini}$, $N$, $Q$, $R$, $\lambda_g$, $\lambda_y$.
@@ -168,13 +201,13 @@ own branch, after the developer has judged the new loop in the Lab. Made 2026-11
 (`tests/reference/`): bit for bit on the computer that made it, within 1e-9 elsewhere, said so (the
 developer's pick, "Bit for bit, per computer").
 
-## 4. The Lab
+### 4. The Lab
 
 Three pieces, one form each. Charts per run: each $y_i$ with its $r_i$, each $u_j$ with its bounds,
 each true $x_i$, solve time. Numbers: RMSE of $y_i - r_i$ per output, solves by status, mean and max
 solve time. Names `u1`, `y1`, `x1`; no units.
 
-## 5. What goes
+### 5. What goes
 
 The plant classes and `PlantBase`, the per-plant scenarios, data recipes, default settings, custom
 metrics, channel names and units; the error outputs; `tune.py` (**decided (5a)**, 2026-11-11:
@@ -188,7 +221,7 @@ numbers belong to the old pipeline.
   equality, the predicted $y$ equals the model's (the fundamental lemma [1, Lemma 4.2]; [6]);
 - then a new frozen safety net, made once the three pieces exist.
 
-## 6. How to get there
+### 6. How to get there
 
 A rewrite in three branches, each a vertical slice the Lab shows, each judged alone; the new names
 and no units from the first line, so the "words" step folds in:
@@ -204,9 +237,9 @@ and no units from the first line, so the "words" step folds in:
 Branch 1, `system-generator`, was reworked the same evening after the developer saw it: rows and
 θ, no free response, x0 and bounds moved to branch 2.
 
-## References
+### References
 
-Numbered as in `METHODS.md`, checked there against the arXiv versions:
+Numbered as in `docs/math.md`, checked there against the arXiv versions:
 [1] J. Coulson, J. Lygeros, F. Dörfler, "Data-Enabled Predictive Control: In the Shallows of the
 DeePC", arXiv:1811.05890v2; [6] H. J. van Waarde, C. De Persis, M. K. Camlibel, P. Tesi, "Willems'
 Fundamental Lemma for State-space Systems and its Extension to Multiple Datasets",

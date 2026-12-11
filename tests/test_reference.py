@@ -11,8 +11,9 @@ that made the files (``tests/reference/cases.py``, ``computer()``, as the manife
 byte for byte; on another, each finite value of a float array within 1e-9 of the largest finite
 |value| that array holds, every non-finite value (inf, -inf, NaN) where it was, strings and
 integers equal, and the pass says it compared within tolerance, not bit for bit (a warning and a
-recorded property). The old net, made in the cloud, differed on the developer's computer in the
-last bit (``.claude/memory/project_state.md``). Known limit: an array whose values are all of
+recorded property). The old net, made in the cloud, differed on the developer's computer (WSL,
+2026-11-11, ``master`` run there): the coupled masses' σ norms in the last bit, by at most 3e-30,
+the bicycle's loops by up to 6e-8. Known limit: an array whose values are all of
 rounding size, such as the closed loop's ‖σ_y‖₂, is held at its own scale, and another
 computer's rounding may move it more than that.
 

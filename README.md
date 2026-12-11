@@ -12,12 +12,12 @@ excite the system with rich inputs, record what happens, and use block-Hankel ma
 trajectories as the model in the quadratic program solved at each step. The foundation the project names is
 Willems' fundamental lemma, in the old README's words: "for a linear time-invariant system, a sufficiently
 rich input-output trajectory contains all information needed to predict future behavior". How the papers
-state it, and where the code departs from them, is in [METHODS.md](METHODS.md), §3.
+state it, and where the code departs from them, is in [docs/math.md](docs/math.md), §3.
 
 - **Systems, typed.** The `system` piece defines a system as rows: one per state equation
   ($\dot x_i = f_i(x, u, d, \theta)$), one per output equation ($y_j = h_j(x, \theta)$), and the
   values of the parameter vector $\theta$, in `x1…`, `u1…`, `d1…`, `theta1…`. SymPy reads and checks
-  them ([METHODS.md](METHODS.md) §10). A run also analyses the system at a point you give,
+  them ([docs/math.md](docs/math.md) §10). A run also analyses the system at a point you give,
   $(x^*, u^*)$, for one input–output pair: its exact linearisation, the poles, the Bode plot and the
   step, impulse and ramp responses (python-control).
 - **Open loop.** The `open_loop` piece simulates a saved system run from $x_0$: an i.i.d. uniform
@@ -40,8 +40,8 @@ state it, and where the code departs from them, is in [METHODS.md](METHODS.md), 
   the charts (a still and the Lab's live twin), the `deepc` command and the Lab, NumPy and SciPy.
 
 The equations, the controller, its sources and where the code departs from them are in
-[METHODS.md](METHODS.md); the rewrite's plan and the developer's decisions in
-[docs/project/design.md](docs/project/design.md). The project is being rebuilt, first with the
+[docs/math.md](docs/math.md); the rewrite's plan and the developer's decisions in
+[docs/project/decisions.md](docs/project/decisions.md). The project is being rebuilt, first with the
 scaffolding that will expose its gaps (the rules in [CLAUDE.md](CLAUDE.md), the three-folder layout,
 records and a Lab), then the fixes.
 
@@ -97,8 +97,8 @@ The suite runs locally and is the gate for every change. It holds:
   (`src/`) imports neither the simulated world (`tools/`) nor the bench (`devkit/`), the world
   never imports the bench, and `src/` holds exactly the modules its inventory declares.
 - **RunLab's check** (`tests/test_bench.py`) on a small run of every piece.
-- **The document checks.** CLAUDE.md's length budget and METHODS.md's citations. Every folder path and
-  every `file:line` pointer in this README, METHODS.md and failures.md must exist, and each pointer must fall
+- **The document checks.** CLAUDE.md's length budget and docs/math.md's citations. Every folder path and
+  every `file:line` pointer in this README, docs/math.md and failures.md must exist, and each pointer must fall
   inside its file. Whether a pointer still points at the code it describes is not checked.
 
 **The safety net** (`tests/reference/`, `tests/test_reference.py`): what each piece produces at
@@ -117,8 +117,9 @@ numbers or on the computer that is to hold them.
 | `tools/system/` | the simulated world: the parser (`parse.py`, rows to $f$, $h$ and the sizes, and a reference typed in $t$), the one integrator (`integrate.py`, RK45 with $u$ held), the plant's sample (`step.py`: the output measured, then the step with the actuator clip), the linearisation (`linearize.py`) |
 | `devkit/` | the bench ([devkit/README.md](devkit/README.md)): the pieces (`devkit/harness/`), declared to RunLab, which holds the settings and records, the charts, the `deepc` command and the Lab |
 | `tests/` | the pieces (`test_system.py`, `test_open_loop.py`, `test_closed_loop.py`), the solves (`test_solve_outcomes.py`), the layout's direction (`test_roots.py`, `test_devkit_layers.py`), that they plug into RunLab (`test_bench.py`) and the document checks (`test_conventions.py`) |
-| `METHODS.md` | what the code computes, as equations, with references |
+| `docs/math.md` | what the code computes, as equations, with references |
 | `CLAUDE.md` | the working rules |
+| `docs/project/decisions.md` | the developer's decisions, with their dates and reasons |
 | `docs/project/failures.md` | the incidents the rules were written after (D1–D18) |
 | `references/` | the papers, on each computer only (git-ignored: the repository is public) |
 
@@ -164,7 +165,7 @@ run was recorded. No record backs them, and each stays unverified until one re-m
 ## References
 
 The main sources, checked against their arXiv versions on 2026-11-11 except the last, which is not on arXiv;
-the full list is in [METHODS.md](METHODS.md#references).
+the full list is in [docs/math.md](docs/math.md#references).
 
 - J. Coulson, J. Lygeros, F. Dörfler, "Data-Enabled Predictive Control: In the Shallows of the DeePC",
   arXiv:1811.05890v2, 2019 (no venue on the record).

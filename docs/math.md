@@ -12,7 +12,7 @@ the ones used here. [4] is not on arXiv and has not been read. Each section stat
 what the papers state and names where the code differs; the other sections cite no paper. Line
 pointers (`file.py:line`) were read at commit `3067d03` and re-pointed to the three-root layout by
 matching each line's text. Where the code departs from a paper, from what it claims,
-or from itself, the incident in [`docs/project/failures.md`](docs/project/failures.md) is named (D1, D2, …).
+or from itself, the incident in [`docs/project/failures.md`](project/failures.md) is named (D1, D2, …).
 
 ## 1. The plant (deleted 2026-11-17)
 
@@ -162,7 +162,7 @@ solve that leaves no solution stops the run, naming the sample, the status and t
 ## 6. Noise-adaptive regularisation (`noise_adaptive`)
 
 **No piece reaches this since 2026-11-17:** the closed loop does not offer it (the developer's 3d,
-`docs/project/design.md`); its code stays in `src/deepc/` until the maths phase (D8). As the old loop ran
+`docs/project/decisions.md`); its code stays in `src/deepc/` until the maths phase (D8). As the old loop ran
 it: `src/deepc/noise_estimator.py`, `c7f4569:devkit/sim/simulation.py:113-127`. From the second solve on, the residual between the
 output recorded after a step and the output the previous solve predicted for it,
 $\varrho_k = y_k - \hat y_{k|k-1}$, enters a window of the last $W$ = 10 residuals. Once it holds 3 or
@@ -243,12 +243,12 @@ The controller's excitation rank and the rank it needs (§3) are kept with the r
 ## 9. Tuning (deleted 2026-11-17)
 
 `c7f4569:tune.py` searched the old controller's settings with Optuna's TPE sampler, scoring one metric of
-the old loop. Deleted with it (the developer's 5a, `docs/project/design.md`: a sweep in the Lab covers
+the old loop. Deleted with it (the developer's 5a, `docs/project/decisions.md`: a sweep in the Lab covers
 "different configurations").
 
 ## 10. The typed system (`system`, the rewrite's first piece)
 
-`tools/system/`, the first piece of the rewrite in `docs/project/design.md`; it replaces the plant class of
+`tools/system/`, the first piece of the rewrite in `docs/project/decisions.md`; it replaces the plant class of
 §1.
 
 **What is typed** (`tools/system/parse.py`). One row per state equation, $\dot x_i = f_i(x, u, d,
@@ -267,7 +267,7 @@ expression (`()`), as not real (`sqrt(-1)`) or with a constant too large for a f
 computed exactly; `lambdify` makes NumPy functions $f(x, u)$, $h(x)$ at the $\theta$ values. The
 record keeps the rows as SymPy read them, with $\theta$ as symbols, and the sizes. Nothing is
 simulated here: the initial state, the input bounds and the sampling time are the open-loop
-simulation's (`docs/project/design.md` §2).
+simulation's (`docs/project/decisions.md` §2).
 
 **The analysis at a requested point** (`tools/system/linearize.py`, `devkit/harness/system/run.py`;
 the developer, 2026-11-11: "the linearization is not fixed but defined by the user during plot

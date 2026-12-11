@@ -32,7 +32,7 @@ def test_claude_md_stays_within_its_heft_budget():
     )
 
 
-METHODS_MD = ROOT / "METHODS.md"
+MATH_MD = ROOT / "docs" / "math.md"
 README_MD = ROOT / "README.md"
 FAILURES_MD = ROOT / "docs" / "project" / "failures.md"
 #: Folders a document may name that a fresh clone does not hold: made by use, or git-ignored.
@@ -62,18 +62,18 @@ def _cited(prose: str) -> set[int]:
     return out
 
 
-def test_every_citation_in_methods_md_is_a_reference_and_every_reference_is_cited():
+def test_every_citation_in_math_md_is_a_reference_and_every_reference_is_cited():
     """A numbered citation with no entry, or an entry nothing cites, is a claim about the
     literature nobody can follow. The rule: literature-grounded, a source cited where it is used
     (CLAUDE.md); the practice is Furuta-Pendulum's METHODS.md."""
-    body, _, listed = METHODS_MD.read_text().partition("\n## References\n")
+    body, _, listed = MATH_MD.read_text().partition("\n## References\n")
     cited = _cited(_prose(body))
     entries = {int(n) for n in re.findall(r"^(\d+)\. ", listed, flags=re.M)}
     assert cited == entries, (f"cited but not listed: {sorted(cited - entries)}; "
                               f"listed but not cited: {sorted(entries - cited)}")
 
 
-@pytest.mark.parametrize("document", [README_MD, METHODS_MD, FAILURES_MD], ids=lambda p: p.name)
+@pytest.mark.parametrize("document", [README_MD, MATH_MD, FAILURES_MD], ids=lambda p: p.name)
 def test_every_path_a_document_names_exists(document: Path):
     """Every repository path a document names in backticks exists (see ``_PATH`` for which), and
     a ``path:line`` pointer falls inside its file: after a move the documents are searched for

@@ -4,7 +4,7 @@ settings here), the loop's own initial state and seed, the reference typed as on
 output with the loop's duration, and the controller's settings.
 
 The defaults are today's coupled-masses posture, sized to the default system (n = 4, m = 2,
-p = 4), as the open-loop piece's are (the developer's 2g, docs/project/design.md): T_ini, N, Q, R,
+p = 4), as the open-loop piece's are (the developer's 2g, docs/project/decisions.md): T_ini, N, Q, R,
 λ_g, λ_y and the two norms as ``c7f4569:tools/plants/coupled_masses.py`` set them, the
 reference its ``sinusoidal`` scenario typed out, the duration its 30. The controller's maths is
 not changed by this piece (the developer, 2026-11-17: "No math-based edit/decisions yet, only
